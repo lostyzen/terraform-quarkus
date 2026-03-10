@@ -49,15 +49,14 @@ resource "kubernetes_deployment" "quarkus_demo" {
           }
 
           env {
-            # Override H2 to in-memory mode for Kubernetes
+            # Override H2 to in-memory mode for Kubernetes (P6Spy driver is bundled in the image)
             name  = "QUARKUS_DATASOURCE_JDBC_URL"
-            value = "jdbc:h2:mem:quarkus-demo;DB_CLOSE_DELAY=-1"
+            value = "jdbc:p6spy:h2:mem:quarkus-demo;DB_CLOSE_DELAY=-1"
           }
 
           env {
-            # Disable P6Spy driver in K8s (not needed for demo)
             name  = "QUARKUS_DATASOURCE_JDBC_DRIVER"
-            value = "org.h2.Driver"
+            value = "com.p6spy.engine.spy.P6SpyDriver"
           }
 
           env {
